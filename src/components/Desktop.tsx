@@ -59,14 +59,23 @@ export const Desktop = ({ user }: DesktopProps) => {
   const openApp = (appType: string, title: string) => {
     const existingWindow = windows.find(w => w.component === appType);
     if (existingWindow) return focusWindow(existingWindow.id);
+    const viewportWidth = globalThis.window?.innerWidth ?? 1024;
+    const viewportHeight = globalThis.window?.innerHeight ?? 768;
+    const isMobile = viewportWidth < 640;
     const newWindow: AppWindow = {
       id: Date.now().toString(),
       title,
       component: appType,
       isMinimized: false,
-      isMaximized: false,
-      position: { x: 100 + (windows.length * 30), y: 100 + (windows.length * 30) },
-      size: { width: 800, height: 600 },
+      isMaximized: isMobile,
+      position: {
+        x: isMobile ? 0 : Math.min(100 + (windows.length * 30), Math.max(16, viewportWidth - 860)),
+        y: isMobile ? 28 : Math.min(100 + (windows.length * 30), Math.max(48, viewportHeight - 680)),
+      },
+      size: {
+        width: Math.min(800, Math.max(320, viewportWidth - 32)),
+        height: Math.min(600, Math.max(420, viewportHeight - 120)),
+      },
       zIndex: nextZIndex,
     };
     setWindows([...windows, newWindow]);
@@ -95,7 +104,7 @@ export const Desktop = ({ user }: DesktopProps) => {
   ];
 
   return (
-    <div className="h-screen relative overflow-hidden bg-black font-mono">
+    <div className="h-[100dvh] relative overflow-hidden bg-black font-mono">
       {/* Main dark gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#020202] via-[#050d0a] to-[#020202]"></div>
 
@@ -136,7 +145,7 @@ export const Desktop = ({ user }: DesktopProps) => {
       />
 
       {/* Desktop Icons */}
-      <div className="absolute top-8 left-8 grid grid-cols-2 gap-6 z-10">
+      <div className="absolute top-9 left-3 right-3 grid grid-cols-2 gap-3 z-10 overflow-y-auto pb-28 sm:top-8 sm:left-8 sm:right-auto sm:gap-6 sm:overflow-visible">
         {desktopApps.map((app, index) => (
           <DesktopIcon
             key={app.id}
@@ -156,9 +165,9 @@ export const Desktop = ({ user }: DesktopProps) => {
       </div>
 
       {/* System Info */}
-      <div className="absolute top-8 right-8 z-10">
+      <div className="absolute top-8 right-3 z-10 hidden max-w-[calc(100vw-1.5rem)] sm:right-8 sm:block">
         <div className="bg-black/40 backdrop-blur-md rounded-lg p-4 border border-green-400/20 shadow-green-500/20 shadow-lg">
-          <div className="text-green-300 text-sm font-mono mb-1">Welcome, {user.email}</div>
+          <div className="text-green-300 text-sm font-mono mb-1 truncate">Welcome, {user.email}</div>
           <div className="text-green-500/80 text-xs font-mono mb-2">{currentTime.toLocaleString()}</div>
           {isConnected && (
             <div className="text-green-400 text-xs font-mono mb-2">

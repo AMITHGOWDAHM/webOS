@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { AppWindow } from './Desktop';
 import { WindowContent } from './WindowContent';
 import { Minus, Square, X, Maximize2 } from 'lucide-react';
@@ -22,6 +22,7 @@ export const WindowManager = ({
   onUpdatePosition,
   onUpdateSize,
 }: WindowManagerProps) => {
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
   const [dragData, setDragData] = useState<{
     windowId: string;
     isDragging: boolean;
@@ -35,6 +36,13 @@ export const WindowManager = ({
     startPos: { x: number; y: number };
     startSize: { width: number; height: number };
   } | null>(null);
+
+  useEffect(() => {
+    const updateViewport = () => setIsMobileViewport(globalThis.window.innerWidth < 640);
+    updateViewport();
+    globalThis.window.addEventListener('resize', updateViewport);
+    return () => globalThis.window.removeEventListener('resize', updateViewport);
+  }, []);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -51,8 +59,8 @@ export const WindowManager = ({
         const deltaX = e.clientX - resizeData.startPos.x;
         const deltaY = e.clientY - resizeData.startPos.y;
         onUpdateSize(resizeData.windowId, {
-          width: Math.max(400, resizeData.startSize.width + deltaX),
-          height: Math.max(300, resizeData.startSize.height + deltaY),
+          width: Math.max(320, resizeData.startSize.width + deltaX),
+          height: Math.max(260, resizeData.startSize.height + deltaY),
         });
       }
     };
@@ -108,10 +116,12 @@ export const WindowManager = ({
             window.isMinimized ? 'hidden' : ''
           }`}
           style={{
-            left: window.isMaximized ? 0 : window.position.x,
-            top: window.isMaximized ? 0 : window.position.y,
-            width: window.isMaximized ? '100vw' : window.size.width,
-            height: window.isMaximized ? '100vh' : window.size.height,
+            left: window.isMaximized || isMobileViewport ? 0 : window.position.x,
+            top: window.isMaximized || isMobileViewport ? (isMobileViewport ? 25 : 0) : window.position.y,
+            width: window.isMaximized || isMobileViewport ? '100vw' : window.size.width,
+            height: window.isMaximized || isMobileViewport ? (isMobileViewport ? 'calc(100dvh - 96px)' : '100vh') : window.size.height,
+            maxWidth: '100vw',
+            maxHeight: isMobileViewport ? 'calc(100dvh - 96px)' : '100vh',
             zIndex: window.zIndex,
           }}
           onClick={() => onFocus(window.id)}

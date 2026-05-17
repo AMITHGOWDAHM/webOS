@@ -472,14 +472,14 @@ export const NotesApp = () => {
   };
 
   return (
-    <div className="h-full flex bg-gradient-to-br from-[#020202] via-[#050d0a] to-[#020202] text-green-400 font-mono relative">
+    <div className="h-full flex flex-col bg-gradient-to-br from-[#020202] via-[#050d0a] to-[#020202] text-green-400 font-mono relative sm:flex-row">
       {/* Background effects */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(0,255,0,0.03),transparent_50%),radial-gradient(circle_at_80%_70%,rgba(0,255,0,0.03),transparent_50%)] animate-pulse pointer-events-none"></div>
       <div className="absolute inset-0 bg-[linear-gradient(rgba(0,255,0,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(0,255,0,0.02)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none"></div>
       <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.3)_1px,transparent_1px)] bg-[size:100%_2px] pointer-events-none"></div>
 
       {/* Sidebar */}
-      <div className="w-80 border-r border-green-500/20 flex flex-col bg-black/40 backdrop-blur-sm relative z-10">
+      <div className="max-h-56 w-full shrink-0 border-b border-green-500/20 flex flex-col bg-black/40 backdrop-blur-sm relative z-10 sm:max-h-none sm:w-80 sm:border-b-0 sm:border-r">
         <div className="p-4 border-b border-green-500/20">
           <div className="flex items-center space-x-2 mb-3">
             <Button 
@@ -550,14 +550,14 @@ export const NotesApp = () => {
         {selectedNote ? (
           <>
             <div className="border-b border-green-500/20 p-4">
-              <div className="flex items-center justify-between mb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <Input
                   value={selectedNote.title}
                   onChange={(e) => updateSelectedNote({ title: e.target.value })}
                   className="text-lg font-semibold bg-transparent border-none px-0 text-green-300 focus:ring-0 font-mono placeholder-green-400/50"
                   placeholder="Note title..."
                 />
-                <div className="flex items-center space-x-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {hasUnsavedChanges && (
                     <span className="text-xs text-orange-400 mr-2 font-mono animate-pulse">Unsaved changes</span>
                   )}
@@ -593,7 +593,7 @@ export const NotesApp = () => {
               </div>
             </div>
 
-            <div className="flex-1 flex">
+            <div className="flex-1 min-h-0 flex flex-col sm:flex-row">
               <div className={showAI ? 'flex-1' : 'w-full'}>
                 <Textarea
                   value={selectedNote.content}
@@ -604,7 +604,7 @@ export const NotesApp = () => {
               </div>
 
               {showAI && (
-                <div className="w-80 border-l border-green-500/20 bg-black/40 backdrop-blur-sm p-4">
+                <div className="h-72 w-full shrink-0 overflow-auto border-t border-green-500/20 bg-black/40 p-4 backdrop-blur-sm sm:h-auto sm:w-80 sm:border-l sm:border-t-0">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="font-semibold flex items-center text-green-300 font-mono">
                       <Sparkles className="h-4 w-4 mr-2" />

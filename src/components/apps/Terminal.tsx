@@ -292,18 +292,18 @@ date - Show current date`;
 
   return (
     <div className="h-full bg-black text-green-400 font-mono flex flex-col">
-      <div className="bg-slate-800 border-b border-slate-700 p-3 flex items-center space-x-3">
+      <div className="bg-slate-800 border-b border-slate-700 p-3 flex flex-wrap items-center gap-3">
         <TerminalIcon className="h-5 w-5" />
         <span className="text-white font-semibold">NeuraOS Terminal</span>
         <div className="flex-1" />
-        <div className="text-xs text-slate-400">
+        <div className="hidden text-xs text-slate-400 sm:block">
           Files created here appear on desktop!
         </div>
       </div>
 
       <div
         ref={terminalRef}
-        className="flex-1 overflow-auto p-4 space-y-1"
+        className="flex-1 overflow-auto p-3 space-y-1 sm:p-4"
         onClick={() => inputRef.current?.focus()}
       >
         {lines.map((line) => (
@@ -322,12 +322,12 @@ date - Show current date`;
             {line.type === 'suggestion' && (
               <Lightbulb className="inline h-4 w-4 mr-2" />
             )}
-            <pre className="whitespace-pre-wrap">{line.content}</pre>
+            <pre className="whitespace-pre-wrap break-words">{line.content}</pre>
           </div>
         ))}
 
-        <div className="flex items-center space-x-2">
-          <span className="text-white font-bold">{promptPath} $</span>
+        <div className="flex min-w-0 items-center space-x-2">
+          <span className="max-w-[45%] truncate text-white font-bold sm:max-w-none">{promptPath} $</span>
           <input
             ref={inputRef}
             type="text"

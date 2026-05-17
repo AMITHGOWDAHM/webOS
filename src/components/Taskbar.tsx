@@ -39,13 +39,13 @@ export const Taskbar = ({ windows, onWindowClick, onAppOpen }: TaskbarProps) => 
   ];
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 font-mono">
-      <div className="mx-4 mb-4">
-        <div className="bg-black/90 backdrop-blur-sm rounded-2xl border border-green-500/50 p-3 shadow-[0_0_15px_rgba(0,255,0,0.4)]">
-          <div className="flex items-center justify-between">
+    <div className="fixed bottom-0 left-0 right-0 z-50 font-mono pb-[env(safe-area-inset-bottom)]">
+      <div className="mx-2 mb-2 sm:mx-4 sm:mb-4">
+        <div className="bg-black/90 backdrop-blur-sm rounded-xl border border-green-500/50 p-2 shadow-[0_0_15px_rgba(0,255,0,0.4)] sm:rounded-2xl sm:p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             
             {/* HackerOS Logo */}
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center space-x-2 sm:space-x-3">
               <div className="bg-green-500/20 p-2 rounded-xl border border-green-500/50 shadow-[0_0_10px_rgba(0,255,0,0.6)]">
                 <Brain className="h-5 w-5 text-green-400" />
               </div>
@@ -53,7 +53,7 @@ export const Taskbar = ({ windows, onWindowClick, onAppOpen }: TaskbarProps) => 
             </div>
 
             {/* Quick Launch */}
-            <div className="flex items-center space-x-2">
+            <div className="flex min-w-0 flex-1 items-center justify-center gap-2 overflow-x-auto px-1 sm:flex-none sm:overflow-visible">
               {quickLaunchApps.map((app) => {
                 const Icon = app.icon;
                 const isOpen = windows.some(w => w.component === app.component);
@@ -75,7 +75,7 @@ export const Taskbar = ({ windows, onWindowClick, onAppOpen }: TaskbarProps) => 
             </div>
 
             {/* Open Windows */}
-            <div className="flex items-center space-x-2">
+            <div className="hidden max-w-full items-center gap-2 overflow-x-auto lg:flex">
               {windows.filter(w => !w.isMinimized).map((window) => {
                 const Icon = getAppIcon(window.component);
                 return (

@@ -175,22 +175,22 @@ export const Settings = () => {
   };
 
   return (
-    <div className="h-full flex bg-gradient-to-br from-[#020202] via-[#050d0a] to-[#020202] text-green-300 font-mono relative overflow-hidden">
+    <div className="h-full flex flex-col bg-gradient-to-br from-[#020202] via-[#050d0a] to-[#020202] text-green-300 font-mono relative overflow-hidden sm:flex-row">
       {/* Background effects */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(0,255,0,0.03),transparent_50%),radial-gradient(circle_at_80%_70%,rgba(0,255,0,0.03),transparent_50%)]"></div>
       <div className="absolute inset-0 bg-[linear-gradient(rgba(0,255,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,255,0,0.03)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
       
       {/* Sidebar */}
-      <div className="w-64 border-r border-green-400/20 p-4 backdrop-blur-sm bg-black/20 relative z-10">
-        <h2 className="text-xl font-semibold mb-6 text-green-400 font-mono tracking-wider">SETTINGS</h2>
-        <nav className="space-y-2">
+      <div className="w-full shrink-0 border-b border-green-400/20 p-3 backdrop-blur-sm bg-black/20 relative z-10 sm:w-64 sm:border-b-0 sm:border-r sm:p-4">
+        <h2 className="text-lg font-semibold mb-3 text-green-400 font-mono tracking-wider sm:text-xl sm:mb-6">SETTINGS</h2>
+        <nav className="flex gap-2 overflow-x-auto sm:block sm:space-y-2">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             return (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`w-full flex items-center space-x-3 px-3 py-2 rounded-lg transition-all font-mono ${
+                className={`flex shrink-0 items-center space-x-3 px-3 py-2 rounded-lg transition-all font-mono sm:w-full ${
                   activeTab === tab.id
                     ? 'bg-green-500/20 text-green-300 border border-green-500/30 shadow-green-500/30 shadow-lg'
                     : 'text-green-300/70 hover:bg-green-500/10 hover:text-green-300 border border-transparent hover:border-green-400/20'
@@ -205,7 +205,7 @@ export const Settings = () => {
       </div>
 
       {/* Content */}
-      <div className="flex-1 p-8 relative z-10">
+      <div className="flex-1 overflow-auto p-4 relative z-10 sm:p-8">
         <div className="max-w-2xl">
           <h1 className="text-2xl font-bold mb-8 capitalize text-green-400 font-mono tracking-wider">
             {activeTab.toUpperCase()}

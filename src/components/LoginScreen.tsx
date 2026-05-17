@@ -97,7 +97,7 @@ export const LoginScreen = () => {
   };
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-black font-mono flex items-center justify-center p-4">
+    <div className="min-h-[100dvh] relative overflow-y-auto overflow-x-hidden bg-black font-mono flex items-center justify-center p-3 pt-10 sm:p-4">
       {/* Main dark gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#020202] via-[#050d0a] to-[#020202]"></div>
 
@@ -145,9 +145,9 @@ export const LoginScreen = () => {
         </div>
       </div>
 
-      <div className="relative z-10 w-full max-w-md">
+      <div className="relative z-10 w-full max-w-md py-4">
         {/* NeuraOS Branding */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-5 sm:mb-8">
           <div className="flex items-center justify-center mb-4">
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-blue-400 rounded-full blur-lg opacity-50 animate-pulse"></div>
@@ -156,21 +156,21 @@ export const LoginScreen = () => {
               </div>
             </div>
           </div>
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent mb-2">WebOS</h1>
-          <p className="text-green-300/80">Your Intelligent Web Operating System</p>
+          <h1 className="text-3xl font-bold bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent mb-2 sm:text-4xl">WebOS</h1>
+          <p className="text-sm text-green-300/80 sm:text-base">Your Intelligent Web Operating System</p>
         </div>
 
         {/* Features Preview */}
-        <div className="grid grid-cols-3 gap-4 mb-8">
-          <div className="text-center p-3 rounded-lg bg-black/40 backdrop-blur-sm border border-green-400/20 shadow-green-500/20 shadow-lg">
+        <div className="grid grid-cols-3 gap-2 mb-5 sm:gap-4 sm:mb-8">
+          <div className="text-center p-2 rounded-lg bg-black/40 backdrop-blur-sm border border-green-400/20 shadow-green-500/20 shadow-lg sm:p-3">
             <Monitor className="h-6 w-6 text-green-400 mx-auto mb-2" />
             <p className="text-xs text-green-300">Desktop OS</p>
           </div>
-          <div className="text-center p-3 rounded-lg bg-black/40 backdrop-blur-sm border border-blue-400/20 shadow-blue-500/20 shadow-lg">
+          <div className="text-center p-2 rounded-lg bg-black/40 backdrop-blur-sm border border-blue-400/20 shadow-blue-500/20 shadow-lg sm:p-3">
             <Code className="h-6 w-6 text-blue-400 mx-auto mb-2" />
             <p className="text-xs text-green-300">Code Editor</p>
           </div>
-          <div className="text-center p-3 rounded-lg bg-black/40 backdrop-blur-sm border border-green-400/20 shadow-green-500/20 shadow-lg">
+          <div className="text-center p-2 rounded-lg bg-black/40 backdrop-blur-sm border border-green-400/20 shadow-green-500/20 shadow-lg sm:p-3">
             <Sparkles className="h-6 w-6 text-green-400 mx-auto mb-2" />
             <p className="text-xs text-green-300">AI Assistant</p>
           </div>

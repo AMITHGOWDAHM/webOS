@@ -268,12 +268,13 @@ const FileWindow = ({ file, onClose, initialPosition, windowId }: FileWindowProp
     );
   }
 
-  const windowStyle = isMaximized ? {
+  const isCompactViewport = (globalThis.window?.innerWidth ?? 1024) < 640;
+  const windowStyle = isMaximized || isCompactViewport ? {
     position: 'fixed' as const,
-    top: 0,
+    top: isCompactViewport ? 25 : 0,
     left: 0,
     width: '100vw',
-    height: '100vh',
+    height: isCompactViewport ? 'calc(100dvh - 96px)' : '100vh',
     zIndex: 50
   } : {
     position: 'fixed' as const,
@@ -289,16 +290,16 @@ const FileWindow = ({ file, onClose, initialPosition, windowId }: FileWindowProp
       <div className="h-full bg-black/80 backdrop-blur-md rounded-lg shadow-green-500/20 shadow-lg border border-green-400/20 overflow-hidden">
         {/* Title Bar */}
         <div 
-          className="bg-black/60 border-b border-green-500/20 p-4 flex items-center justify-between cursor-move select-none"
+          className="bg-black/60 border-b border-green-500/20 p-3 flex items-center justify-between gap-3 cursor-move select-none sm:p-4"
           onMouseDown={handleMouseDown}
         >
-          <div className="flex items-center space-x-4">
+          <div className="flex min-w-0 items-center space-x-3 sm:space-x-4">
             <div className="relative">
               {getFileIcon(file.name, file.file_type)}
             </div>
             <div>
-              <h2 className="text-lg font-mono font-bold text-green-300">{file.name}</h2>
-              <div className="flex items-center space-x-2 text-sm text-green-500/80 font-mono">
+              <h2 className="truncate text-base font-mono font-bold text-green-300 sm:text-lg">{file.name}</h2>
+              <div className="hidden items-center space-x-2 text-sm text-green-500/80 font-mono sm:flex">
                 <Terminal className="w-3 h-3" />
                 <span>{file.size && `${formatFileSize(file.size)} • `}</span>
                 <span>{file.modified.toLocaleDateString()} • </span>
@@ -307,7 +308,7 @@ const FileWindow = ({ file, onClose, initialPosition, windowId }: FileWindowProp
             </div>
           </div>
           
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <button
               onClick={() => setIsMinimized(true)}
               className="w-8 h-8 rounded-full bg-yellow-500 hover:bg-yellow-400 flex items-center justify-center transition-all duration-200"
@@ -333,7 +334,7 @@ const FileWindow = ({ file, onClose, initialPosition, windowId }: FileWindowProp
         </div>
 
         {/* Content */}
-        <div className="h-[calc(100%-78px)] overflow-auto p-6">
+        <div className="h-[calc(100%-64px)] overflow-auto p-3 sm:h-[calc(100%-78px)] sm:p-6">
           {loading ? (
             <div className="flex items-center justify-center h-64">
               <div className="relative">
@@ -358,7 +359,7 @@ const FileWindow = ({ file, onClose, initialPosition, windowId }: FileWindowProp
             </div>
           ) : isTextFile(file.name, file.file_type) ? (
             <div className="relative">
-              <div className="relative bg-black/60 rounded-lg p-6 font-mono text-sm text-green-100 whitespace-pre-wrap max-w-full overflow-auto border border-green-500/20 shadow-inner backdrop-blur-sm">
+              <div className="relative bg-black/60 rounded-lg p-4 font-mono text-sm text-green-100 whitespace-pre-wrap max-w-full overflow-auto border border-green-500/20 shadow-inner backdrop-blur-sm sm:p-6">
                 <div className="absolute top-4 right-4 flex space-x-2">
                   <div className="w-2 h-2 bg-red-400 rounded-full animate-pulse"></div>
                   <div className="w-2 h-2 bg-yellow-400 rounded-full animate-pulse delay-75"></div>
@@ -369,7 +370,7 @@ const FileWindow = ({ file, onClose, initialPosition, windowId }: FileWindowProp
             </div>
           ) : (
             <div className="relative">
-              <div className="relative bg-black/60 rounded-lg p-10 text-center max-w-md mx-auto border border-green-500/30 shadow-lg backdrop-blur-sm">
+              <div className="relative bg-black/60 rounded-lg p-5 text-center max-w-md mx-auto border border-green-500/30 shadow-lg backdrop-blur-sm sm:p-10">
                 <div className="mb-6 flex justify-center relative">
                   <div className="relative">
                     {getFileIcon(file.name, file.file_type)}
@@ -959,10 +960,10 @@ export const FileManager = () => {
         </div>
 
         {/* Enhanced Toolbar with cyberpunk styling */}
-        <div className="relative z-10 border-b border-green-500/20 bg-black/40 backdrop-blur-md p-6 space-y-4">
+        <div className="relative z-10 border-b border-green-500/20 bg-black/40 backdrop-blur-md p-3 space-y-3 sm:p-6 sm:space-y-4">
           {/* Breadcrumb Navigation */}
           {folderPath.length > 1 && (
-            <div className="flex items-center space-x-3 text-sm font-mono">
+            <div className="flex items-center gap-2 overflow-x-auto text-sm font-mono sm:gap-3">
               <Terminal className="w-4 h-4 text-green-400" />
               {folderPath.map((folder, index) => (
                 <div key={index} className="flex items-center">
@@ -980,8 +981,8 @@ export const FileManager = () => {
             </div>
           )}
           
-          <div className="flex items-center space-x-3">
-            <div className="relative flex-1">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="relative min-w-full flex-1 sm:min-w-64">
               <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-green-400" />
               <Input
                 placeholder="Search files..."
@@ -1032,7 +1033,7 @@ export const FileManager = () => {
         </div>
 
         {/* Enhanced File List */}
-        <div className="relative z-10 flex-1 overflow-auto p-6">
+        <div className="relative z-10 flex-1 overflow-auto p-3 sm:p-6">
           {loading && files.length === 0 && (
             <div className="text-center text-green-300 mt-20">
               <div className="relative mb-8">
@@ -1048,7 +1049,7 @@ export const FileManager = () => {
             {filteredFiles.map((file) => (
               <div
                 key={file.id}
-                className={`relative group flex items-center space-x-4 p-4 rounded-lg cursor-pointer transition-all duration-300 font-mono ${
+                className={`relative group flex items-center space-x-3 p-3 rounded-lg cursor-pointer transition-all duration-300 font-mono sm:space-x-4 sm:p-4 ${
                   selectedFiles.includes(file.id)
                     ? 'bg-black/60 border-2 border-green-400/60 shadow-lg shadow-green-400/20 backdrop-blur-md'
                     : 'hover:bg-black/40 border-2 border-transparent hover:border-green-400/20 backdrop-blur-sm'
@@ -1081,7 +1082,7 @@ export const FileManager = () => {
                       <Eye className="h-4 w-4 text-green-400 opacity-0 group-hover:opacity-100 transition-all duration-300 animate-pulse" />
                     )}
                   </div>
-                  <div className="text-sm text-green-500/80 flex items-center space-x-4 mt-1">
+                  <div className="text-xs text-green-500/80 flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 sm:text-sm sm:gap-x-4">
                     {file.size && (
                       <span className="flex items-center">
                         <Shield className="w-3 h-3 mr-1" />

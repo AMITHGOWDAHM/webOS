@@ -200,8 +200,8 @@ export const AIAssistant = () => {
       <div className="absolute inset-0 bg-[linear-gradient(rgba(0,255,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,255,0,0.03)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
       
       {/* Header */}
-      <div className="border-b border-green-400/20 p-4 backdrop-blur-sm bg-black/20 relative z-10">
-        <div className="flex items-center justify-between">
+      <div className="border-b border-green-400/20 p-3 backdrop-blur-sm bg-black/20 relative z-10 sm:p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center space-x-3">
             <div className="bg-gradient-to-r from-green-500 to-emerald-600 p-2 rounded-lg shadow-green-500/50 shadow-lg">
               <Sparkles className="h-5 w-5 text-black" />
@@ -211,7 +211,7 @@ export const AIAssistant = () => {
               <p className="text-green-300/60 text-sm font-mono">Powered by Gemini AI</p>
             </div>
           </div>
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center gap-2">
             <Button 
               onClick={exportChat} 
               size="sm" 
@@ -233,7 +233,7 @@ export const AIAssistant = () => {
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-auto p-4 space-y-4 relative z-10">
+      <div className="flex-1 overflow-auto p-3 space-y-4 relative z-10 sm:p-4">
         {messages.map((message) => (
           <div
             key={message.id}
@@ -253,7 +253,7 @@ export const AIAssistant = () => {
               )}
             </div>
             
-            <div className={`max-w-[80%] ${
+            <div className={`max-w-[88%] sm:max-w-[80%] ${
               message.role === 'user' ? 'text-right' : ''
             }`}>
               <div className={`rounded-2xl p-4 backdrop-blur-md border ${
@@ -321,8 +321,8 @@ export const AIAssistant = () => {
       </div>
 
       {/* Input */}
-      <div className="border-t border-green-400/20 p-4 backdrop-blur-sm bg-black/20 relative z-10">
-        <div className="flex space-x-3">
+      <div className="border-t border-green-400/20 p-3 backdrop-blur-sm bg-black/20 relative z-10 sm:p-4">
+        <div className="flex items-end gap-2 sm:gap-3">
           <Textarea
             value={inputMessage}
             onChange={(e) => setInputMessage(e.target.value)}

@@ -19,10 +19,12 @@ export const Browser = () => {
       border: '2px solid #3cff00',
       borderRadius: '14px',
       padding: '1rem',
+      width: 'min(100%, 600px)',
       maxWidth: '600px',
-      margin: 'auto',
+      margin: '0 auto',
       boxShadow: '0 0 15px rgba(60, 255, 0, 0.4)',
-      fontFamily: '"Segoe UI", Arial, sans-serif'
+      fontFamily: '"Segoe UI", Arial, sans-serif',
+      overflowX: 'auto'
     }}>
       <div style={{
         fontSize: '1.2rem',

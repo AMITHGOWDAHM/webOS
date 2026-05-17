@@ -335,7 +335,7 @@ export const Calendar = () => {
   }, [user, events, selectedDate, showEventDialog, editingEvent]);
 
   return (
-    <div className="h-full flex bg-black font-mono text-green-400 relative">
+    <div className="h-full flex flex-col bg-black font-mono text-green-400 relative overflow-hidden lg:flex-row">
       {/* Background with desktop theme */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#020202] via-[#050d0a] to-[#020202]"></div>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(0, 255, 0, 0.02),transparent_50%),radial-gradient(circle_at_80%_70%,rgba(0, 255, 0, 0.02),transparent_50%)] animate-pulse"></div>
@@ -343,14 +343,14 @@ export const Calendar = () => {
       <div className="absolute inset-0 bg-[linear-gradient(rgba(0, 255, 0, 0.03)_1px,transparent_1px)] bg-[size:100%_2px] pointer-events-none"></div>
 
       {/* Calendar Grid */}
-      <div className="flex-1 p-6 relative z-10">
+      <div className="flex-1 overflow-auto p-3 relative z-10 sm:p-6">
         {/* Header */}
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center space-x-4">
-            <h2 className="text-2xl font-bold text-green-300 font-mono">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4 sm:mb-6">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            <h2 className="text-lg font-bold text-green-300 font-mono sm:text-2xl">
               {monthNames[currentMonth]} {currentYear}
             </h2>
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center gap-2">
               <button
                 onClick={() => navigateMonth('prev')}
                 className="bg-black/60 border border-green-500/20 text-green-400 px-3 py-1 rounded font-mono text-sm hover:border-green-400/50 transition-all"
@@ -374,10 +374,10 @@ export const Calendar = () => {
         </div>
 
         {/* Calendar Grid */}
-        <div className="grid grid-cols-7 gap-1">
+        <div className="min-w-[560px] grid grid-cols-7 gap-1">
           {/* Week Headers */}
           {weekDays.map(day => (
-            <div key={day} className="p-3 text-center font-semibold text-green-400/70 text-sm font-mono">
+            <div key={day} className="p-2 text-center font-semibold text-green-400/70 text-xs font-mono sm:p-3 sm:text-sm">
               {day}
             </div>
           ))}
@@ -388,7 +388,7 @@ export const Calendar = () => {
             return (
               <div
                 key={index}
-                className={`min-h-24 p-2 border border-green-500/20 cursor-pointer hover:bg-black/60 transition-colors backdrop-blur-sm ${
+                className={`min-h-20 p-2 border border-green-500/20 cursor-pointer hover:bg-black/60 transition-colors backdrop-blur-sm sm:min-h-24 ${
                   isCurrentMonth(date) ? 'bg-black/40' : 'bg-black/20'
                 } ${
                   isToday(date) ? 'ring-2 ring-green-400 shadow-green-400/30 shadow-lg' : ''
@@ -422,7 +422,7 @@ export const Calendar = () => {
       </div>
 
       {/* Sidebar */}
-      <div className="w-80 border-l border-green-500/20 p-6 bg-black/40 backdrop-blur-md relative z-10">
+      <div className="max-h-56 w-full shrink-0 overflow-auto border-t border-green-500/20 p-4 bg-black/40 backdrop-blur-md relative z-10 lg:max-h-none lg:w-80 lg:border-l lg:border-t-0 lg:p-6">
         <h3 className="text-lg font-semibold mb-4 text-green-300 font-mono">Today's Events</h3>
         
         <div className="space-y-4">
@@ -464,8 +464,8 @@ export const Calendar = () => {
 
       {/* Event Dialog */}
       {showEventDialog && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center">
-          <div className="bg-black/90 border border-green-500/20 rounded-lg p-6 w-full max-w-md mx-4 backdrop-blur-md">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-3">
+          <div className="bg-black/90 border border-green-500/20 rounded-lg p-4 w-full max-w-md max-h-[calc(100dvh-1.5rem)] overflow-auto backdrop-blur-md sm:p-6">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-semibold text-green-300 font-mono">
                 {editingEvent ? 'Edit Event' : `Create Event - ${selectedDate?.toLocaleDateString()}`}

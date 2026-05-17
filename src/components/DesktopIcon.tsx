@@ -15,7 +15,7 @@ export const DesktopIcon = ({
 }: DesktopIconProps) => {
   return (
     <div
-      className="flex flex-col items-center cursor-pointer group animate-fade-in hover:scale-[1.07] transition-all duration-300 font-mono relative"
+      className="flex min-w-0 flex-col items-center cursor-pointer group animate-fade-in hover:scale-[1.07] transition-all duration-300 font-mono relative"
       style={{ animationDelay: `${delay}ms` }}
       onClick={onClick}
     >
@@ -74,7 +74,7 @@ export const DesktopIcon = ({
         </div>
         
         {/* Main text */}
-        <span className="relative text-green-400 group-hover:text-green-200 text-sm text-center tracking-[0.15em] font-semibold transition-all duration-300 drop-shadow-[0_0_8px_rgba(0,255,0,0.8)] group-hover:drop-shadow-[0_0_12px_rgba(0,255,0,1)] block">
+        <span className="relative block max-w-32 break-words text-center text-xs font-semibold tracking-normal text-green-400 transition-all duration-300 drop-shadow-[0_0_8px_rgba(0,255,0,0.8)] group-hover:text-green-200 group-hover:drop-shadow-[0_0_12px_rgba(0,255,0,1)] sm:text-sm sm:tracking-[0.15em]">
           {title.replace(/\s+/g, '_').toUpperCase()}
         </span>
         

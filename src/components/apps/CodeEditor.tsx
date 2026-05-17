@@ -207,9 +207,9 @@ export const CodeEditor = () => {
       <div className="absolute inset-0 bg-[linear-gradient(rgba(0, 255, 0, 0.03)_1px,transparent_1px)] bg-[size:100%_2px] pointer-events-none"></div>
 
       {/* Header */}
-      <div className="relative z-10 border-b border-green-500/20 bg-black/40 backdrop-blur-md p-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-4">
+      <div className="relative z-10 border-b border-green-500/20 bg-black/40 backdrop-blur-md p-3 sm:p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-4">
             <button 
               onClick={createNewFile}
               className="bg-green-600/80 hover:bg-green-500/80 text-black px-3 py-1 rounded font-mono text-sm transition-all shadow-green-500/30 shadow-md"
@@ -231,7 +231,7 @@ export const CodeEditor = () => {
               <option value="text">Text</option>
             </select>
           </div>
-          <div className="flex items-center space-x-2">
+          <div className="flex max-w-full flex-wrap items-center gap-2">
             <button 
               onClick={copyCode}
               className="bg-black/60 border border-green-500/20 text-green-400 px-3 py-1 rounded font-mono text-sm hover:border-green-400/50 transition-all"
@@ -278,8 +278,8 @@ export const CodeEditor = () => {
       </div>
 
       {/* File Tabs */}
-      <div className="relative z-10 border-b border-green-500/20 bg-black/20 px-4">
-        <div className="flex space-x-1">
+      <div className="relative z-10 border-b border-green-500/20 bg-black/20 px-3 sm:px-4">
+        <div className="flex space-x-1 overflow-x-auto">
           {files.map((file) => (
             <button
               key={file.id}
@@ -302,7 +302,7 @@ export const CodeEditor = () => {
       </div>
 
       {/* Editor Area */}
-      <div className="flex-1 flex relative z-10">
+      <div className="flex-1 min-h-0 flex flex-col relative z-10 sm:flex-row">
         <div className={showAI ? 'flex-1' : 'w-full'}>
           <textarea
             value={activeFile.content}
@@ -314,7 +314,7 @@ export const CodeEditor = () => {
         </div>
 
         {showAI && (
-          <div className="w-80 border-l border-green-500/20 bg-black/60 backdrop-blur-md p-4 flex flex-col">
+          <div className="h-72 w-full shrink-0 overflow-auto border-t border-green-500/20 bg-black/60 p-4 backdrop-blur-md sm:h-auto sm:w-80 sm:border-l sm:border-t-0">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-semibold flex items-center text-green-300 font-mono">
                 <Sparkles className="h-4 w-4 mr-2" />
